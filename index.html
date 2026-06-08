@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>研究ポートフォリオ | 機械学習を用いた鉄道遅延予測</title>
+<meta name="description" content="日本大学大学院 理工学研究科 情報科学専攻 高橋・福田研究室。機械学習を用いた鉄道遅延予測に関する研究ポートフォリオ。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;500;700;900&family=Spline+Sans:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f4f1ea;
+    --bg-panel: #fbfaf6;
+    --ink: #1f2a2e;
+    --ink-soft: #4a5a5f;
+    --line: #d8d2c4;
+    --accent: #1f5d63;
+    --accent-deep: #143e43;
+    --accent-warm: #b5662e;
+    --shadow: rgba(31, 42, 46, 0.08);
+    --max: 1080px;
+    --serif: "Zen Old Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+    --sans: "Spline Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+    --mono: "Spline Sans Mono", monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #15201f;
+      --bg-panel: #1c2b29;
+      --ink: #e8e6dd;
+      --ink-soft: #a9b6b3;
+      --line: #2f4240;
+      --accent: #6fb3b0;
+      --accent-deep: #8ec9c5;
+      --accent-warm: #d99362;
+      --shadow: rgba(0, 0, 0, 0.35);
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.75;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  /* 禁則処理は全体に適用 */
+  p, h1, h2, h3, dd, li { line-break: strict; }
+  /* 文節単位の改行は幅の広いリード文・見出しのみ（狭いカードでは行が痩せるため適用しない） */
+  h1, .lead, .research-lead {
+    word-break: auto-phrase;
+    text-wrap: pretty;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image: radial-gradient(var(--line) 0.5px, transparent 0.5px);
+    background-size: 22px 22px;
+    opacity: 0.35;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { color: var(--accent-warm); }
+  :focus-visible {
+    outline: 3px solid var(--accent-warm);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  .skip-link {
+    position: absolute;
+    left: -999px;
+    top: 0;
+    background: var(--accent-deep);
+    color: #fff;
+    padding: 0.7rem 1.2rem;
+    z-index: 200;
+    border-radius: 0 0 6px 0;
+  }
+  .skip-link:focus { left: 0; color: #fff; }
+
+  /* Header / Nav */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 0.9rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .brand {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 1.15rem;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+  }
+  .brand span { color: var(--accent); }
+  nav ul { list-style: none; display: flex; gap: 1.4rem; flex-wrap: wrap; }
+  nav a {
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    font-weight: 500;
+    position: relative;
+  }
+  nav a::after {
+    content: "";
+    position: absolute;
+    left: 0; bottom: -4px;
+    width: 0; height: 2px;
+    background: var(--accent-warm);
+    transition: width 0.25s ease;
+  }
+  nav a:hover, nav a:focus-visible { color: var(--ink); }
+  nav a:hover::after, nav a:focus-visible::after { width: 100%; }
+  .nav-toggle { display: none; background: none; border: 1px solid var(--line); border-radius: 6px; padding: 0.5rem 0.7rem; cursor: pointer; color: var(--ink); font-size: 1.1rem; }
+  .nav-right { display: flex; align-items: center; gap: 1.2rem; }
+  .lang-toggle {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    font-weight: 500;
+    background: none;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 0.4rem 0.8rem;
+    cursor: pointer;
+    color: var(--ink-soft);
+    transition: border-color 0.2s ease, color 0.2s ease;
+  }
+  .lang-toggle:hover, .lang-toggle:focus-visible { border-color: var(--accent); color: var(--accent-deep); }
+
+  main { position: relative; z-index: 1; }
+  section {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 5rem 1.5rem;
+    scroll-margin-top: 5rem;
+  }
+  .section-label {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent-warm);
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin-bottom: 0.7rem;
+  }
+  .section-label::before {
+    content: "";
+    width: 28px; height: 1px;
+    background: var(--accent-warm);
+  }
+  h2 {
+    font-family: var(--serif);
+    font-size: clamp(1.7rem, 4vw, 2.4rem);
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 2.2rem;
+    line-height: 1.3;
+  }
+  h3 { font-family: var(--serif); font-weight: 500; }
+
+  /* Hero / Profile */
+  .hero {
+    padding-top: 6rem;
+    padding-bottom: 4rem;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+  .hero-text .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    letter-spacing: 0.16em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+  }
+  .hero-text h1 {
+    font-family: var(--serif);
+    font-size: clamp(2.1rem, 6vw, 3.6rem);
+    font-weight: 900;
+    line-height: 1.25;
+    letter-spacing: 0.01em;
+    margin-bottom: 1.3rem;
+  }
+  .hero-text h1 em {
+    font-style: normal;
+    color: var(--accent);
+    position: relative;
+  }
+  .hero-text h1 em::after {
+    content: "";
+    position: absolute;
+    left: 0; bottom: 0.08em;
+    width: 100%; height: 0.22em;
+    background: color-mix(in srgb, var(--accent-warm) 35%, transparent);
+    z-index: -1;
+  }
+  .hero-text p.lead { color: var(--ink-soft); font-size: 1.08rem; max-width: 46ch; margin-bottom: 1.8rem; }
+  .affil {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.95rem;
+    border-left: 3px solid var(--accent);
+    padding-left: 1rem;
+    margin-bottom: 2rem;
+  }
+  .affil strong { color: var(--ink); }
+  .affil span { color: var(--ink-soft); }
+  .cta-row { display: flex; gap: 0.9rem; flex-wrap: wrap; }
+  .btn {
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: 0.92rem;
+    padding: 0.8rem 1.5rem;
+    border-radius: 8px;
+    border: 1.5px solid var(--accent);
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .btn-primary { background: var(--accent); color: #fbfaf6; }
+  .btn-primary:hover { background: var(--accent-deep); color: #fff; transform: translateY(-2px); }
+  .btn-ghost { background: transparent; color: var(--accent); }
+  .btn-ghost:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); transform: translateY(-2px); }
+
+  .hero-card {
+    background: var(--bg-panel);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: 0 18px 40px var(--shadow);
+    position: relative;
+  }
+  .hero-card::before {
+    content: "01 / PROFILE";
+    position: absolute;
+    top: 1rem; right: 1.2rem;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    color: var(--ink-soft);
+  }
+  .avatar {
+    width: 70px; height: 70px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--accent-warm));
+    display: grid;
+    place-items: center;
+    font-family: var(--serif);
+    font-size: 1.7rem;
+    color: #fff;
+    font-weight: 700;
+    margin-bottom: 1.2rem;
+    overflow: hidden;
+  }
+  .avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .hero-card dl { display: grid; gap: 0.8rem; }
+  .hero-card dt { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; color: var(--accent-warm); text-transform: uppercase; }
+  .hero-card dd { font-size: 0.95rem; color: var(--ink); margin-bottom: 0.4rem; }
+
+  /* Research */
+  .research-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .research-lead {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    line-height: 1.9;
+    color: var(--ink);
+    grid-column: 1 / -1;
+    max-width: 92ch;
+    margin-bottom: 0.5rem;
+  }
+  .research-block {
+    background: var(--bg-panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 1.6rem;
+  }
+  .research-block h3 { font-size: 1.15rem; margin-bottom: 0.6rem; color: var(--accent-deep); }
+  .research-block p { color: var(--ink-soft); font-size: 0.96rem; }
+  .pipeline {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: stretch;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-top: 0.5rem;
+  }
+  .pipe-step {
+    flex: 1 1 140px;
+    background: var(--bg-panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 1rem;
+    position: relative;
+    text-align: center;
+  }
+  .pipe-step .num { font-family: var(--mono); color: var(--accent-warm); font-size: 0.78rem; }
+  .pipe-step .t { font-weight: 600; display: block; margin-top: 0.3rem; font-size: 0.95rem; }
+  .pipe-step .d { font-size: 0.82rem; color: var(--ink-soft); margin-top: 0.2rem; word-break: keep-all; }
+
+  /* Projects */
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+  .project {
+    background: var(--bg-panel);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 1.8rem;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    display: flex;
+    flex-direction: column;
+  }
+  .project:hover { transform: translateY(-5px); box-shadow: 0 16px 34px var(--shadow); }
+  .project .pmeta { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 0.6rem; }
+  .project h3 { font-size: 1.2rem; margin-bottom: 0.6rem; }
+  .project p { color: var(--ink-soft); font-size: 0.93rem; flex-grow: 1; }
+  .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1.1rem; }
+  .tag {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    padding: 0.25rem 0.6rem;
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+    color: var(--accent-deep);
+    border-radius: 5px;
+  }
+  .repo-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 1.1rem;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--accent);
+  }
+  .repo-link:hover { color: var(--accent-warm); }
+  .repo-link .gh { font-size: 0.95rem; }
+
+  /* Skills */
+  .skills-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+  .skill-cat h3 {
+    font-size: 1rem;
+    color: var(--accent-warm);
+    font-family: var(--mono);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 500;
+    margin-bottom: 1rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .skill-cat ul { list-style: none; display: grid; gap: 0.9rem; }
+  .skill-cat li { font-size: 0.92rem; }
+  .skill-cat .sname { display: flex; justify-content: space-between; margin-bottom: 0.35rem; color: var(--ink); }
+  .skill-cat .slvl { font-family: var(--mono); font-size: 0.75rem; color: var(--ink-soft); }
+  .bar { height: 6px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .bar > i { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-warm)); border-radius: 4px; width: 0; transition: width 1s ease; }
+
+  /* Publications */
+  .pub-list { list-style: none; display: grid; gap: 1.2rem; }
+  .pub {
+    background: var(--bg-panel);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--accent);
+    border-radius: 0 10px 10px 0;
+    padding: 1.4rem 1.6rem;
+  }
+  .pub .ptype { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; color: var(--accent-warm); text-transform: uppercase; }
+  .pub h3 { font-size: 1.08rem; margin: 0.4rem 0; line-height: 1.5; }
+  .pub .authors { font-size: 0.9rem; color: var(--ink-soft); }
+  .pub .venue { font-size: 0.88rem; color: var(--ink); font-style: italic; margin-top: 0.3rem; }
+
+  /* Contact */
+  #contact h2 { margin-bottom: 1rem; }
+  #contact p.cintro { color: var(--ink-soft); max-width: 50ch; margin: 0 0 2.4rem; }
+  .contact-links { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .clink {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: var(--bg-panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 1rem 1.5rem;
+    font-size: 0.95rem;
+    color: var(--ink);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+  .clink:hover { transform: translateY(-3px); border-color: var(--accent); color: var(--accent-deep); }
+  .clink .ico { font-size: 1.2rem; }
+
+  footer {
+    text-align: center;
+    padding: 2.5rem 1.5rem;
+    border-top: 1px solid var(--line);
+    color: var(--ink-soft);
+    font-size: 0.85rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Reveal animation */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* Responsive */
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; }
+    .research-grid, .projects-grid, .skills-grid { grid-template-columns: 1fr; }
+    nav ul { display: none; flex-direction: column; position: absolute; top: 100%; right: 1.5rem; background: var(--bg-panel); border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.4rem; box-shadow: 0 12px 28px var(--shadow); }
+    nav ul.open { display: flex; }
+    .nav-toggle { display: inline-flex; }
+  }
+  @media (max-width: 540px) {
+    section { padding: 3.5rem 1.2rem; }
+    .skills-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link" data-en="Skip to content">本文へスキップ</a>
+
+<header>
+  <div class="nav">
+    <span class="brand" data-en="Railway Delay <span>Lab</span>">鉄道遅延予測<span>研究室</span></span>
+    <div class="nav-right">
+      <button class="lang-toggle" id="lang-toggle" aria-label="Switch to English">EN</button>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="メニューを開く">☰</button>
+      <nav aria-label="メインナビゲーション">
+        <ul id="primary-nav">
+          <li><a href="#profile">Profile</a></li>
+          <li><a href="#research">Research</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#publications">Publications</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- PROFILE -->
+  <section id="profile" class="hero" aria-labelledby="profile-heading">
+    <div class="hero-text">
+      <p class="eyebrow">Master's Student · 2026–</p>
+      <h1 id="profile-heading" data-en="Predicting <em>railway delays</em><br>with machine learning.">機械学習で、<br><em>鉄道の遅延</em>を<br>予測する。</h1>
+      <p class="lead" data-en="I research models that anticipate service disruptions by combining time-series data with deep learning, aiming to improve the reliability of social infrastructure through data.">時系列データと深層学習を組み合わせ、運行の乱れを事前に捉えるモデルの研究に取り組んでいます。データから社会インフラの信頼性を高めることが目標です。</p>
+      <div class="affil">
+        <strong data-en="Graduate School of Science and Technology, Nihon University — Information Science">日本大学大学院 理工学研究科 情報科学専攻</strong>
+        <span data-en="Takahashi–Fukuda Lab / 1st-year Master's">高橋・福田研究室 / 修士課程1年</span>
+      </div>
+      <div class="cta-row">
+        <a href="#research" class="btn btn-primary" data-en="View research →">研究内容を見る →</a>
+        <a href="#contact" class="btn btn-ghost" data-en="Get in touch">連絡する</a>
+      </div>
+    </div>
+    <aside class="hero-card" aria-label="プロフィール概要">
+      <div class="avatar"><img src="アイコン.png" alt="北 陵汰のプロフィール写真"></div>
+      <dl>
+        <div><dt data-en="Name">氏名</dt><dd data-en="Ryota Kita">北 陵汰（Ryota Kita）</dd></div>
+        <div><dt data-en="Affiliation">所属</dt><dd data-en="Information Science, Science &amp; Technology">理工学研究科 情報科学専攻</dd></div>
+        <div><dt data-en="Year">学年</dt><dd data-en="1st-year Master's">修士課程1年</dd></div>
+        <div><dt data-en="Lab">研究室</dt><dd data-en="Takahashi–Fukuda Lab">高橋・福田研究室</dd></div>
+        <div><dt data-en="Research">研究テーマ</dt><dd data-en="ML-based railway delay prediction">機械学習を用いた鉄道遅延予測</dd></div>
+      </dl>
+    </aside>
+  </section>
+
+  <!-- RESEARCH -->
+  <section id="research" aria-labelledby="research-heading">
+    <p class="section-label">02 — Research</p>
+    <h2 id="research-heading" data-en="Research">研究テーマ</h2>
+    <div class="research-grid">
+      <p class="research-lead reveal" data-en="I represent the connections between multiple railway lines as a directed graph and apply an attention-based ASTGCN to railway delay prediction. Focusing on congested transfer stations where multiple lines intersect, I built a model that accounts for delay propagation from connecting lines.">複数路線の接続関係を有向グラフとして表現し、注意機構付きの ASTGCN を鉄道遅延予測に適用。複数路線が交差する混雑集中駅を対象に、接続路線からの遅延伝播を考慮したモデルを構築しました。</p>
+      <div class="research-block reveal">
+        <h3 data-en="Background">背景</h3>
+        <p data-en="Delays do not stay on the line where they occur; they propagate to connecting lines and are amplified at transfer stations. Conventional methods focused on single lines and could not handle cross-line connections.">遅延は発生路線にとどまらず、接続路線へ連鎖的に伝播し、乗換駅で増幅されます。従来手法は単一路線が中心で、路線をまたぐ接続関係を扱えていませんでした。</p>
+      </div>
+      <div class="research-block reveal">
+        <h3 data-en="Objective">目的</h3>
+        <p data-en="Focusing on congested transfer stations, I verify how much accounting for delay propagation from connecting lines improves the prediction accuracy of large-scale delays.">混雑が集中する乗換駅を主対象に、接続路線からの遅延伝播を考慮することで、大規模遅延の予測精度がどれだけ向上するかを検証します。</p>
+      </div>
+      <div class="research-block reveal">
+        <h3 data-en="Approach">手法の概要</h3>
+        <p data-en="On a directed graph, spatial and temporal attention dynamically weight the important stations and times. With residual learning, the model learns a correction relative to the previous train's delay, achieving a lower RMSE than LSTM, GRU, and STGCN.">有向グラフ上で空間的・時間的注意機構により重要な駅・時刻を動的に重み付け。残差学習で直前列車の遅延を基準に補正量を学習し、LSTM・GRU・STGCN を上回る RMSE を達成しました。</p>
+      </div>
+      <div class="pipeline reveal" aria-label="研究の処理フロー">
+        <div class="pipe-step"><span class="num">STEP 01</span><span class="t" data-en="Data collection">データ収集</span></div>
+        <div class="pipe-step"><span class="num">STEP 02</span><span class="t" data-en="Graph &amp; preprocessing">グラフ構築・前処理</span><span class="d" data-en="Feature design / normalization">特徴量設計・正規化</span></div>
+        <div class="pipe-step"><span class="num">STEP 03</span><span class="t" data-en="Model training">モデル学習</span><span class="d" data-en="ASTGCN + residual learning">ASTGCN＋残差学習</span></div>
+        <div class="pipe-step"><span class="num">STEP 04</span><span class="t" data-en="Evaluation">評価・比較</span><span class="d" data-en="Compare by MAE / RMSE">MAE / RMSE で比較</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" aria-labelledby="projects-heading">
+    <p class="section-label">03 — Projects</p>
+    <h2 id="projects-heading" data-en="Projects">プロジェクト</h2>
+    <div class="projects-grid">
+      <article class="project reveal">
+        <p class="pmeta" data-en="2025–2026 · Proposed method">2025–2026 · 提案手法</p>
+        <h3 data-en="ASTGCN Railway Delay Prediction Model">ASTGCN 鉄道遅延予測モデル</h3>
+        <p data-en="A delay prediction model that represents the line network as a directed graph and combines an ASTGCN with spatial–temporal attention and residual learning. It learns a correction relative to the previous train's delay, achieving the best RMSE among all compared methods for large-scale delays at congested stations.">路線網を有向グラフとして表現し、空間時間的注意機構を備えた ASTGCN に残差学習を組み合わせた遅延予測モデル。直前列車の遅延を基準に補正量を学習し、混雑集中駅の大規模遅延予測で全比較手法中最良の RMSE を達成。</p>
+        <div class="tags"><span class="tag">PyTorch</span><span class="tag">ASTGCN</span><span class="tag" data-en="Residual learning">残差学習</span></div>
+      </article>
+      <article class="project reveal">
+        <p class="pmeta" data-en="2025 · Probabilistic forecasting">2025 · 確率的予測</p>
+        <h3 data-en="RATD — Retrieval-Augmented Diffusion Delay Forecasting">RATD — 検索拡張型 拡散モデルによる遅延予測</h3>
+        <p data-en="Using a diffusion model (DDPM), it generates multiple predictions from the same input to forecast delays as a probability distribution. It incorporates retrieval-augmentation that searches past similar operating patterns as conditioning information, and calibrates confidence intervals with HDI. Evaluated on metropolitan commuter lines.">拡散モデル（DDPM）で同じ入力から複数回の予測を生成し、遅延を確率分布として予測。過去の類似運行パターンを検索して条件情報に使う検索拡張（Retrieval-Augmented）を組み込み、HDI で信頼区間を校正。首都圏の通勤路線を対象に評価。</p>
+        <div class="tags"><span class="tag">PyTorch</span><span class="tag">DDPM</span><span class="tag" data-en="Retrieval-augmented">検索拡張</span></div>
+      </article>
+      <article class="project reveal">
+        <p class="pmeta" data-en="2025 · Web app / Personal">2025 · Web アプリ / 個人開発</p>
+        <h3 data-en="Railway Diagram Builder">鉄道ダイヤグラム作成ツール</h3>
+        <p data-en="A web app that draws railway train-diagrams from CSV operating data. It supports time-range / direction / train-type filters, station placement reflecting inter-station distances, conflict detection such as simultaneous departures, and PNG / JSON / CSV export. Built with an object-oriented design and ES6 modules.">CSV の運行データから鉄道ダイヤグラム（時刻表ダイヤ）を描画する Web アプリ。時間帯・方向・種別フィルター、駅間距離を反映した配置、同時刻発車などの衝突検知、PNG / JSON / CSV エクスポートに対応。オブジェクト指向設計＋ES6 モジュール構成で実装。</p>
+        <div class="tags"><span class="tag">JavaScript</span><span class="tag">ES6</span><span class="tag">SVG</span></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" aria-labelledby="skills-heading">
+    <p class="section-label">04 — Skills</p>
+    <h2 id="skills-heading" data-en="Skills">スキル</h2>
+    <div class="skills-grid">
+      <div class="skill-cat reveal">
+        <h3 data-en="Languages">使用言語</h3>
+        <ul>
+          <li><div class="sname"><span>Python</span><span class="slvl" data-en="Advanced">上級</span></div><div class="bar"><i data-w="90%"></i></div></li>
+          <li><div class="sname"><span>SQL</span><span class="slvl" data-en="Intermediate">中級</span></div><div class="bar"><i data-w="70%"></i></div></li>
+          <li><div class="sname"><span>JavaScript</span><span class="slvl" data-en="Intermediate">中級</span></div><div class="bar"><i data-w="60%"></i></div></li>
+        </ul>
+      </div>
+      <div class="skill-cat reveal">
+        <h3 data-en="Tools">ツール</h3>
+        <ul>
+          <li><div class="sname"><span>PyTorch</span><span class="slvl" data-en="Advanced">上級</span></div><div class="bar"><i data-w="85%"></i></div></li>
+          <li><div class="sname"><span>Git / GitHub</span><span class="slvl" data-en="Intermediate">中級</span></div><div class="bar"><i data-w="75%"></i></div></li>
+          <li><div class="sname"><span>Docker</span><span class="slvl" data-en="Beginner–Int.">初中級</span></div><div class="bar"><i data-w="55%"></i></div></li>
+          <li><div class="sname"><span>LaTeX</span><span class="slvl" data-en="Intermediate">中級</span></div><div class="bar"><i data-w="70%"></i></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PUBLICATIONS -->
+  <section id="publications" aria-labelledby="publications-heading">
+    <p class="section-label">05 — Publications</p>
+    <h2 id="publications-heading" data-en="Publications">研究発表・論文</h2>
+    <ul class="pub-list">
+      <li class="pub reveal">
+        <span class="ptype" data-en="Domestic conf. · Poster">国内学会 · ポスター発表</span>
+        <h3 data-en="Study on Train Delay Prediction at Congested Stations Based on ASTGCN">ASTGCNに基づく混雑集中駅における列車の遅延予測の検討</h3>
+        <p class="authors" data-en="Ryota Kita, Takumi Fukuda, Sei Takahashi, Hideo Nakamura">北 陵汰, 福田 卓海, 高橋 聖, 中村 英夫</p>
+        <p class="venue" data-en="IEEJ Electronics, Information and Systems Society Conference (Aug 26, 2025)">電気学会 電子・情報・システム部門大会（2025年8月26日）</p>
+        <a class="repo-link" href="北陵汰_C部門大会_ポスター.pdf" rel="noopener" target="_blank"><span class="gh" aria-hidden="true">📄</span><span data-en="View PDF →">PDF を見る →</span></a>
+      </li>
+      <li class="pub reveal">
+        <span class="ptype" data-en="Domestic conf. · Oral">国内学会 · 口頭発表</span>
+        <h3 data-en="A Study on the Impact Analysis of Delay Propagation at Transfer Stations">乗換駅における遅延伝播の影響度分析の一検討</h3>
+        <p class="authors" data-en="Ryota Kita, Takumi Fukuda, Sei Takahashi, Hideo Nakamura">北 陵汰, 福田 卓海, 高橋 聖, 中村 英夫</p>
+        <p class="venue" data-en="NU-Rail 2026 (Feb 21, 2026)">NU-Rail 2026（2026年2月21日）</p>
+      </li>
+      <li class="pub reveal">
+        <span class="ptype" data-en="Domestic conf. · Oral">国内学会 · 口頭発表</span>
+        <h3 data-en="Study on Delay-Affected Station Analysis via ASTGCN Delay Prediction and Importance Analysis">ASTGCNを用いた遅延予測と重要度分析による遅延影響駅分析の検討</h3>
+        <p class="authors" data-en="Ryota Kita, Takumi Fukuda, Sei Takahashi, Hideo Nakamura">北 陵汰, 福田 卓海, 高橋 聖, 中村 英夫</p>
+        <p class="venue" data-en="2026 IEEJ National Convention (Mar 12, 2026)">令和8年 電気学会全国大会（2026年3月12日）</p>
+        <a class="repo-link" href="北陵汰_電気学会全国大会_原稿_.pdf" rel="noopener" target="_blank"><span class="gh" aria-hidden="true">📄</span><span data-en="View PDF →">PDF を見る →</span></a>
+      </li>
+    </ul>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" aria-labelledby="contact-heading">
+    <p class="section-label">06 — Contact</p>
+    <h2 id="contact-heading" data-en="Contact">お問い合わせ</h2>
+    <p class="cintro" data-en="Feel free to reach out — questions about my research are always welcome.">お気軽にご連絡ください。研究に関するご質問も歓迎します。</p>
+    <div class="contact-links">
+      <a class="clink" href="mailto:csry26005@g.nihon-u.ac.jp"><span class="ico" aria-hidden="true">✉</span><span data-en="University email">大学メール</span></a>
+      <a class="clink" href="https://github.com/Kita-329" rel="noopener" target="_blank"><span class="ico" aria-hidden="true">⌥</span>GitHub</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p data-en="© 2026 Takahashi–Fukuda Lab, Information Science, Graduate School of Science and Technology, Nihon University. All rights reserved.">© 2026 日本大学大学院 理工学研究科 情報科学専攻 高橋・福田研究室. All rights reserved.</p>
+</footer>
+
+<script>
+  // モバイルナビ
+  const toggle = document.querySelector('.nav-toggle');
+  const menu = document.getElementById('primary-nav');
+  toggle.addEventListener('click', () => {
+    const open = menu.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+  });
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    menu.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+  }));
+
+  // スクロールでフェードイン + スキルバー
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        e.target.querySelectorAll('.bar > i').forEach(bar => { bar.style.width = bar.dataset.w; });
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // 言語切替（日本語 ⇄ 英語）
+  const langBtn = document.getElementById('lang-toggle');
+  const i18nEls = Array.from(document.querySelectorAll('[data-en]'));
+  const original = new Map();      // 各要素の日本語（初期）HTML を保持
+  i18nEls.forEach(el => original.set(el, el.innerHTML));
+  let lang = 'ja';
+
+  function setLang(next) {
+    lang = next;
+    document.documentElement.lang = next;
+    i18nEls.forEach(el => {
+      el.innerHTML = next === 'en' ? el.getAttribute('data-en') : original.get(el);
+    });
+    langBtn.textContent = next === 'en' ? '日本語' : 'EN';
+    langBtn.setAttribute('aria-label', next === 'en' ? '日本語に切り替え' : 'Switch to English');
+  }
+
+  langBtn.addEventListener('click', () => setLang(lang === 'ja' ? 'en' : 'ja'));
+</script>
+</body>
+</html>
