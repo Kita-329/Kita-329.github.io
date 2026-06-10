@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>研究ポートフォリオ | 機械学習を用いた鉄道遅延予測</title>
-<meta name="description" content="日本大学大学院 理工学研究科 情報科学専攻 高橋・福田研究室。機械学習を用いた鉄道遅延予測に関する研究ポートフォリオ。">
+<title>北 陵汰 | 研究ポートフォリオ</title>
+<meta name="description" content="北 陵汰（日本大学大学院 理工学研究科 情報科学専攻 高橋・福田研究室）の研究ポートフォリオ。機械学習を用いた研究テーマと開発物を紹介します。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;500;700;900&family=Spline+Sans:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -185,11 +185,8 @@
   .hero {
     padding-top: 6rem;
     padding-bottom: 4rem;
-    display: grid;
-    grid-template-columns: 1.4fr 1fr;
-    gap: 3rem;
-    align-items: center;
   }
+  .hero-card { margin: 2rem 0; }
   .hero-text .eyebrow {
     font-family: var(--mono);
     font-size: 0.82rem;
@@ -258,15 +255,6 @@
     box-shadow: 0 18px 40px var(--shadow);
     position: relative;
   }
-  .hero-card::before {
-    content: "01 / PROFILE";
-    position: absolute;
-    top: 1rem; right: 1.2rem;
-    font-family: var(--mono);
-    font-size: 0.7rem;
-    letter-spacing: 0.12em;
-    color: var(--ink-soft);
-  }
   .avatar {
     width: 70px; height: 70px;
     border-radius: 50%;
@@ -286,12 +274,64 @@
     object-fit: cover;
     display: block;
   }
+  .hero-card { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; }
   .hero-card dl { display: grid; gap: 0.8rem; }
+  .hero-card-left { padding-right: 2.5rem; border-right: 1px solid var(--line); }
+  .hero-card-right { padding-left: 2.5rem; padding-top: 0.3rem; }
+  .hero-card .cta-row { grid-column: 1 / -1; margin-top: 1.8rem; padding-top: 1.6rem; border-top: 1px solid var(--line); }
+  .timeline-title {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent-warm);
+    margin-bottom: 1.1rem;
+  }
+  .timeline { list-style: none; position: relative; padding-left: 1.3rem; display: grid; gap: 1.1rem; }
+  .timeline::before { content: ""; position: absolute; left: 3px; top: 0.4em; bottom: 0.4em; width: 2px; background: var(--line); }
+  .timeline li { position: relative; display: grid; gap: 0.1rem; }
+  .timeline li::before { content: ""; position: absolute; left: -1.3rem; top: 0.45em; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); border: 2px solid var(--bg-panel); }
+  .timeline .ty { font-family: var(--mono); font-size: 0.74rem; color: var(--accent); }
+  .timeline .td { font-size: 0.9rem; color: var(--ink); line-height: 1.6; }
   .hero-card dt { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; color: var(--accent-warm); text-transform: uppercase; }
   .hero-card dd { font-size: 0.95rem; color: var(--ink); margin-bottom: 0.4rem; }
 
+  /* Current Research */
+  .current-block {
+    background: var(--bg-panel);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--accent);
+    border-radius: 0 14px 14px 0;
+    padding: 2rem 2.2rem;
+  }
+  .current-block .current-tag {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent-warm);
+    border: 1px solid color-mix(in srgb, var(--accent-warm) 40%, transparent);
+    border-radius: 5px;
+    padding: 0.2rem 0.6rem;
+    margin-bottom: 0.9rem;
+  }
+  .current-block h3 { font-family: var(--serif); font-size: 1.35rem; color: var(--accent-deep); margin-bottom: 0.8rem; }
+  .current-block .current-lead { color: var(--ink); font-size: 1.02rem; max-width: none; margin-bottom: 1.8rem; }
+  .current-points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem; margin-bottom: 1.6rem; }
+  .current-points h4 {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    color: var(--accent-warm);
+    margin-bottom: 0.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .current-points p { color: var(--ink-soft); font-size: 0.9rem; }
+
   /* Research */
-  .research-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .research-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
   .research-lead {
     font-family: var(--serif);
     font-size: 1.25rem;
@@ -309,6 +349,16 @@
   }
   .research-block h3 { font-size: 1.15rem; margin-bottom: 0.6rem; color: var(--accent-deep); }
   .research-block p { color: var(--ink-soft); font-size: 0.96rem; }
+  .research-block .tnum {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent-warm);
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+  .research-block .tags { margin-top: 1.1rem; }
   .pipeline {
     grid-column: 1 / -1;
     display: flex;
@@ -437,7 +487,11 @@
   /* Responsive */
   @media (max-width: 860px) {
     .hero { grid-template-columns: 1fr; }
+    .hero-card { grid-template-columns: 1fr; }
+    .hero-card-left { padding-right: 0; padding-bottom: 1.8rem; border-right: none; border-bottom: 1px solid var(--line); }
+    .hero-card-right { padding-left: 0; padding-top: 1.8rem; }
     .research-grid, .projects-grid, .skills-grid { grid-template-columns: 1fr; }
+    .current-points { grid-template-columns: 1fr; }
     nav ul { display: none; flex-direction: column; position: absolute; top: 100%; right: 1.5rem; background: var(--bg-panel); border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.4rem; box-shadow: 0 12px 28px var(--shadow); }
     nav ul.open { display: flex; }
     .nav-toggle { display: inline-flex; }
@@ -477,53 +531,80 @@
   <section id="profile" class="hero" aria-labelledby="profile-heading">
     <div class="hero-text">
       <p class="eyebrow">Master's Student · 2026–</p>
-      <h1 id="profile-heading" data-en="Predicting <em>railway delays</em><br>with machine learning.">機械学習で、<br><em>鉄道の遅延</em>を<br>予測する。</h1>
-      <p class="lead" data-en="I research models that anticipate service disruptions by combining time-series data with deep learning, aiming to improve the reliability of social infrastructure through data.">時系列データと深層学習を組み合わせ、運行の乱れを事前に捉えるモデルの研究に取り組んでいます。データから社会インフラの信頼性を高めることが目標です。</p>
-      <div class="affil">
-        <strong data-en="Graduate School of Science and Technology, Nihon University — Information Science">日本大学大学院 理工学研究科 情報科学専攻</strong>
-        <span data-en="Takahashi–Fukuda Lab / 1st-year Master's">高橋・福田研究室 / 修士課程1年</span>
-      </div>
-      <div class="cta-row">
-        <a href="#research" class="btn btn-primary" data-en="View research →">研究内容を見る →</a>
-        <a href="#contact" class="btn btn-ghost" data-en="Get in touch">連絡する</a>
-      </div>
+      <h1 id="profile-heading" data-en="Ryota <em>Kita</em>">北 <em>陵汰</em></h1>
+      <aside class="hero-card" aria-label="プロフィール概要">
+        <div class="hero-card-left">
+          <div class="avatar"><img src="アイコン.png" alt="北 陵汰のプロフィール写真"></div>
+          <dl>
+            <div><dt data-en="Name">氏名</dt><dd data-en="Ryota Kita">北 陵汰（Ryota Kita）</dd></div>
+            <div><dt data-en="Affiliation">所属</dt><dd data-en="Information Science, Science &amp; Technology">理工学研究科 情報科学専攻</dd></div>
+            <div><dt data-en="Year">学年</dt><dd data-en="1st-year Master's">修士課程1年</dd></div>
+            <div><dt data-en="Lab">研究室</dt><dd data-en="Takahashi–Fukuda Lab">高橋・福田研究室</dd></div>
+            <div><dt data-en="Field">研究分野</dt><dd data-en="Railway Delay Prediction">鉄道遅延予測</dd></div>
+          </dl>
+        </div>
+        <div class="hero-card-right">
+          <p class="timeline-title" data-en="Career">経歴</p>
+          <ul class="timeline">
+            <li><span class="ty">2019.04</span><span class="td" data-en="Enrolled — Kawaguchi Prefectural High School">県立川口高等学校 入学</span></li>
+            <li><span class="ty">2022.03</span><span class="td" data-en="Graduated from Kawaguchi Prefectural High School">県立川口高等学校 卒業</span></li>
+            <li><span class="ty">2022.04</span><span class="td" data-en="Enrolled — Dept. of Applied Information Engineering, College of Science and Technology, Nihon University">日本大学 理工学部 応用情報工学科 入学</span></li>
+            <li><span class="ty">2026.03</span><span class="td" data-en="Graduated from the same department">同学科 卒業</span></li>
+            <li><span class="ty">2026.04</span><span class="td" data-en="Enrolled — Information Science, Graduate School of Science and Technology (Takahashi–Fukuda Lab)">日本大学大学院 理工学研究科 情報科学専攻 入学（高橋・福田研究室）</span></li>
+          </ul>
+        </div>
+        <div class="cta-row">
+          <a href="#research" class="btn btn-primary" data-en="View research →">研究内容を見る →</a>
+          <a href="#contact" class="btn btn-ghost" data-en="Get in touch">連絡する</a>
+        </div>
+      </aside>
     </div>
-    <aside class="hero-card" aria-label="プロフィール概要">
-      <div class="avatar"><img src="アイコン.png" alt="北 陵汰のプロフィール写真"></div>
-      <dl>
-        <div><dt data-en="Name">氏名</dt><dd data-en="Ryota Kita">北 陵汰（Ryota Kita）</dd></div>
-        <div><dt data-en="Affiliation">所属</dt><dd data-en="Information Science, Science &amp; Technology">理工学研究科 情報科学専攻</dd></div>
-        <div><dt data-en="Year">学年</dt><dd data-en="1st-year Master's">修士課程1年</dd></div>
-        <div><dt data-en="Lab">研究室</dt><dd data-en="Takahashi–Fukuda Lab">高橋・福田研究室</dd></div>
-        <div><dt data-en="Research">研究テーマ</dt><dd data-en="ML-based railway delay prediction">機械学習を用いた鉄道遅延予測</dd></div>
-      </dl>
-    </aside>
   </section>
 
-  <!-- RESEARCH -->
+  <!-- CURRENT RESEARCH -->
+  <section id="current" aria-labelledby="current-heading">
+    <p class="section-label">01 — Current Research</p>
+    <h2 id="current-heading" data-en="Current Research">現在の研究テーマ</h2>
+    <div class="current-block reveal">
+      <span class="current-tag" data-en="Ongoing">進行中</span>
+      <h3 data-en="Real-time Headway Control with an LLM">LLM によるリアルタイム運転間隔制御</h3>
+      <p class="current-lead" data-en="A study in which a large language model (LLM) controls the headway between multiple trains in real time on a train-operation simulator. At fixed intervals, each train's state is passed to the LLM, which returns a max-speed factor and an extra dwell time, evening out the spacing between trains.">列車運行シミュレータ上で、複数列車の運転間隔（ヘッドウェイ）を大規模言語モデル（LLM）にリアルタイム制御させる研究です。物理モデルに従って走行する各列車の状態を一定周期ごとに LLM に渡し、「最高速度の倍率」と「駅停車の延長時間」を指示として受け取り、列車間隔の均一化を図ります。</p>
+      <div class="current-points">
+        <div>
+          <h4 data-en="Background">背景・ねらい</h4>
+          <p data-en="Investigating whether train spacing — disrupted by propagating delays — can be dynamically smoothed by an LLM's judgment rather than fixed rules, on top of a physics simulation (FastAPI + React, streamed in real time over WebSocket).">遅延の波及で乱れる列車間隔を、ルールベースではなく LLM の判断で動的に整えられるかを検証。物理シミュレーション（FastAPI + React、WebSocket でリアルタイム配信）の上に制御モードを実装しています。</p>
+        </div>
+        <div>
+          <h4 data-en="Approach">アプローチ</h4>
+          <p data-en="Each cycle, the LLM receives observations — position, speed, time-gap to the preceding train, etc. — and returns a max-speed factor and extra dwell time. Three objectives are available: fixed target, dynamic mean, and cyclic-uniform. Physical constraints such as collision avoidance always take priority.">制御周期ごとに各列車の位置・速度・前車との時間間隔などを観測として与え、最高速度倍率と停車延長を指示。目標は固定値・動的平均・円環均一の3種を用意し、衝突回避や規定停車などの物理制約は常に優先します。</p>
+        </div>
+        <div>
+          <h4 data-en="Evaluation">評価</h4>
+          <p data-en="A no-LLM physics run (dryrun) serves as a baseline under identical conditions, compared by headway standard deviation, mean, and out-of-band ratio. Communication logs — observations and raw responses — are saved and used to refine the prompts.">LLM を呼ばない物理シミュレーション（dryrun）を同条件のベースラインとし、ヘッドウェイの標準偏差・平均・許容バンド外比率などで比較。通信ログ（観測・生応答）も保存し、プロンプト改善に活用します。</p>
+        </div>
+      </div>
+      <div class="tags"><span class="tag">LLM</span><span class="tag" data-en="Simulation">シミュレーション</span><span class="tag" data-en="Headway control">ヘッドウェイ制御</span><span class="tag">FastAPI + React</span></div>
+    </div>
+  </section>
+
+  <!-- PAST RESEARCH -->
   <section id="research" aria-labelledby="research-heading">
-    <p class="section-label">02 — Research</p>
-    <h2 id="research-heading" data-en="Research">研究テーマ</h2>
+    <p class="section-label">02 — Past Research</p>
+    <h2 id="research-heading" data-en="Past Research">過去の研究テーマ</h2>
     <div class="research-grid">
-      <p class="research-lead reveal" data-en="I represent the connections between multiple railway lines as a directed graph and apply an attention-based ASTGCN to railway delay prediction. Focusing on congested transfer stations where multiple lines intersect, I built a model that accounts for delay propagation from connecting lines.">複数路線の接続関係を有向グラフとして表現し、注意機構付きの ASTGCN を鉄道遅延予測に適用。複数路線が交差する混雑集中駅を対象に、接続路線からの遅延伝播を考慮したモデルを構築しました。</p>
-      <div class="research-block reveal">
-        <h3 data-en="Background">背景</h3>
-        <p data-en="Delays do not stay on the line where they occur; they propagate to connecting lines and are amplified at transfer stations. Conventional methods focused on single lines and could not handle cross-line connections.">遅延は発生路線にとどまらず、接続路線へ連鎖的に伝播し、乗換駅で増幅されます。従来手法は単一路線が中心で、路線をまたぐ接続関係を扱えていませんでした。</p>
-      </div>
-      <div class="research-block reveal">
-        <h3 data-en="Objective">目的</h3>
-        <p data-en="Focusing on congested transfer stations, I verify how much accounting for delay propagation from connecting lines improves the prediction accuracy of large-scale delays.">混雑が集中する乗換駅を主対象に、接続路線からの遅延伝播を考慮することで、大規模遅延の予測精度がどれだけ向上するかを検証します。</p>
-      </div>
-      <div class="research-block reveal">
-        <h3 data-en="Approach">手法の概要</h3>
-        <p data-en="On a directed graph, spatial and temporal attention dynamically weight the important stations and times. With residual learning, the model learns a correction relative to the previous train's delay, achieving a lower RMSE than LSTM, GRU, and STGCN.">有向グラフ上で空間的・時間的注意機構により重要な駅・時刻を動的に重み付け。残差学習で直前列車の遅延を基準に補正量を学習し、LSTM・GRU・STGCN を上回る RMSE を達成しました。</p>
-      </div>
-      <div class="pipeline reveal" aria-label="研究の処理フロー">
-        <div class="pipe-step"><span class="num">STEP 01</span><span class="t" data-en="Data collection">データ収集</span></div>
-        <div class="pipe-step"><span class="num">STEP 02</span><span class="t" data-en="Graph &amp; preprocessing">グラフ構築・前処理</span><span class="d" data-en="Feature design / normalization">特徴量設計・正規化</span></div>
-        <div class="pipe-step"><span class="num">STEP 03</span><span class="t" data-en="Model training">モデル学習</span><span class="d" data-en="ASTGCN + residual learning">ASTGCN＋残差学習</span></div>
-        <div class="pipe-step"><span class="num">STEP 04</span><span class="t" data-en="Evaluation">評価・比較</span><span class="d" data-en="Compare by MAE / RMSE">MAE / RMSE で比較</span></div>
-      </div>
+      <p class="research-lead reveal" data-en="These are the research themes I have worked on so far.">これまでに取り組んできた研究テーマです。</p>
+      <article class="research-block reveal">
+        <span class="tnum" data-en="Research 01">研究 01</span>
+        <h3 data-en="Railway Delay Prediction with ASTGCN">ASTGCN による鉄道遅延予測</h3>
+        <p data-en="I represent the connections between multiple lines as a directed graph and combine an ASTGCN with spatial–temporal attention and residual learning to predict delays. Targeting congested transfer stations, the model captures delay propagation from connecting lines and achieves a lower RMSE than LSTM, GRU, and STGCN.">複数路線の接続を有向グラフで表現し、空間的・時間的注意機構を備えた ASTGCN に残差学習を組み合わせて遅延を予測。混雑が集中する乗換駅を対象に、接続路線からの遅延伝播を捉え、LSTM・GRU・STGCN を上回る RMSE を達成しました。</p>
+        <div class="tags"><span class="tag">ASTGCN</span><span class="tag" data-en="Spatio-temporal graph">時空間グラフ</span><span class="tag" data-en="Residual learning">残差学習</span></div>
+      </article>
+      <article class="research-block reveal">
+        <span class="tnum" data-en="Research 02">研究 02</span>
+        <h3 data-en="RATD: Probabilistic Delay Prediction with Retrieval-Augmented Diffusion">RATD：検索拡張拡散モデルによる確率的遅延予測</h3>
+        <p data-en="Using a diffusion model (DDPM), I generate multiple predictions from the same input to express delays as a probability distribution rather than a single value. It incorporates retrieval-augmentation that uses past similar operating patterns as conditioning, with confidence intervals calibrated via HDI. Evaluated on metropolitan commuter lines.">拡散モデル（DDPM）で同じ入力から予測を複数回生成し、遅延を「○○秒」ではなく確率分布として表現。過去の類似運行パターンを検索して条件情報に使う検索拡張を組み込み、HDI で信頼区間を校正しました。首都圏の通勤路線で評価しています。</p>
+        <div class="tags"><span class="tag">DDPM</span><span class="tag" data-en="Retrieval-augmented">検索拡張</span><span class="tag" data-en="Probabilistic">確率予測</span></div>
+      </article>
     </div>
   </section>
 
